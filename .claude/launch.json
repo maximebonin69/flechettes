@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "flechettes", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "5000", "-d", "public"], "port": 5000 }
+  ]
+}

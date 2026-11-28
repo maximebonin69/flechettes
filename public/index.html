@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fléchettes</title>
+  <meta name="description" content="Compteur de score de fléchettes entre amis : 301, 501, Cricket, Killer, Shanghai et plus.">
+  <meta name="theme-color" content="#16302a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <noscript>Cette appli a besoin de JavaScript.</noscript>
+
+  <main id="home" class="home" hidden>
+    <h1>Fléchettes</h1>
+
+    <section id="resume" class="resume" hidden>
+      <p id="resume-text"></p>
+      <button type="button" id="resume-button" class="primary">Reprendre la partie</button>
+    </section>
+
+    <form id="setup" novalidate>
+      <fieldset>
+        <legend>Mode de jeu</legend>
+        <div id="modes" class="modes"></div>
+        <p id="mode-rules" class="hint"></p>
+      </fieldset>
+
+      <fieldset id="options">
+        <legend>Réglages</legend>
+        <div id="option-list" class="option-list"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Joueurs, dans l’ordre de passage</legend>
+        <ol id="player-list" class="player-list"></ol>
+        <div class="add-player">
+          <label for="player-name" class="visually-hidden">Nom du joueur</label>
+          <input id="player-name" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="Nom du joueur">
+          <button type="button" id="add-player">Ajouter</button>
+        </div>
+        <div id="roster" class="roster"></div>
+        <button type="button" id="shuffle" class="quiet">Mélanger l’ordre</button>
+      </fieldset>
+
+      <p id="setup-error" class="error" role="alert"></p>
+      <button type="submit" class="primary start">Lancer la partie</button>
+    </form>
+
+    <section id="history" class="history" hidden>
+      <h2>Dernières parties</h2>
+      <ul id="history-list"></ul>
+      <button type="button" id="clear-data" class="quiet">Effacer l’historique et les noms</button>
+    </section>
+  </main>
+
+  <main id="game" class="game" hidden>
+    <header class="game-header">
+      <div>
+        <h1 id="game-title"></h1>
+        <p id="game-round"></p>
+      </div>
+      <button type="button" id="open-menu">Menu</button>
+    </header>
+
+    <div id="board" class="board"></div>
+
+    <div class="turn">
+      <ol id="turn-darts" class="turn-darts" aria-label="Volée en cours"></ol>
+      <p id="status" class="status" role="status"></p>
+    </div>
+
+    <div id="pad" class="pad"></div>
+  </main>
+
+  <p id="storage-warning" class="storage-warning" role="alert" hidden>
+    Sauvegarde impossible sur ce navigateur : la partie sera perdue si la page se ferme.
+  </p>
+
+  <dialog id="menu" aria-labelledby="menu-title" closedby="any">
+    <h2 id="menu-title">Menu</h2>
+    <p id="menu-rules"></p>
+    <form method="dialog">
+      <button value="close" class="primary" autofocus>Continuer à jouer</button>
+      <button value="home">Retour à l’accueil (partie gardée)</button>
+      <button value="restart">Recommencer la partie</button>
+      <button value="quit" class="danger">Abandonner la partie</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <form method="dialog">
+      <button value="no" autofocus>Annuler</button>
+      <button value="yes" id="confirm-yes" class="danger"></button>
+    </form>
+  </dialog>
+</body>
+</html>

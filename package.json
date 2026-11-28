@@ -1,0 +1,11 @@
+{
+  "name": "flechettes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compteur de score de fléchettes, sans base de données",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 5000 -d public"
+  }
+}

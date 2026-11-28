@@ -1,0 +1,10 @@
+{
+  "name": "Fléchettes",
+  "short_name": "Fléchettes",
+  "lang": "fr",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#16302a",
+  "theme_color": "#16302a",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
