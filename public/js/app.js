@@ -246,7 +246,7 @@ function recordIfFinished() {
 
 function render() {
   const focused = document.activeElement?.dataset?.key;
-  renderGame(state, actions, multiplier);
+  renderGame(state, actions, multiplier, data.input);
   // Le clavier est reconstruit à chaque fléchette : on rend le focus à la même touche
   if (focused) $('pad').querySelector(`[data-key="${focused}"]`)?.focus();
 }
@@ -323,6 +323,14 @@ $('clear-data').addEventListener('click', async () => {
   persist();
   renderPlayers();
   renderHistory();
+});
+$('input-toggle').addEventListener('click', (e) => {
+  const choice = e.target.closest('button')?.dataset.input;
+  if (!choice) return;
+  data.input = choice;
+  multiplier = 1;
+  persist();
+  render();
 });
 $('resume-button').addEventListener('click', showGame);
 $('open-menu').addEventListener('click', openMenu);

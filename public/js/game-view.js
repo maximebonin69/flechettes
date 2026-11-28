@@ -1,21 +1,27 @@
 // Affichage d'une partie : ardoise des scores, volée en cours et clavier.
 import { BULL, CRICKET_TARGETS, clockTarget, roundLimit } from './engine.js';
 import { modeTitle, dartLabel } from './modes.js';
+import { BOARD_ORDER } from './board.js';
+import { dartboard } from './board-view.js';
 import { h, $ } from './dom.js';
 
-// Ordre des secteurs sur une cible : les couleurs alternent d'un voisin à l'autre
-const BOARD_ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+// Les couleurs alternent d'un secteur de la cible à l'autre
 const segmentTone = (n) => (BOARD_ORDER.indexOf(n) % 2 === 0 ? 'dark' : 'light');
 
 const targetName = (n) => (n === BULL ? 'Bull' : String(n));
 
-export function renderGame(state, actions, multiplier) {
+export function renderGame(state, actions, multiplier, input) {
   const limit = roundLimit(state.config);
   $('game-title').textContent = modeTitle(state.config);
   $('game-round').textContent = limit ? `Manche ${state.round} sur ${limit}` : `Manche ${state.round}`;
   $('board').replaceChildren(state.config.mode === 'cricket' ? cricketBoard(state) : scoreList(state));
   renderTurn(state);
-  $('pad').replaceChildren(...(state.finished ? winnerPanel(state, actions) : keypad(state, actions, multiplier)));
+  const entry = () => (input === 'board' ? boardPad(state, actions) : keypad(state, actions, multiplier));
+  $('pad').replaceChildren(...(state.finished ? winnerPanel(state, actions) : entry()));
+  $('input-toggle').hidden = state.finished;
+  for (const button of $('input-toggle').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.input === input));
+  }
   $('board').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
@@ -151,11 +157,20 @@ function keypad(state, actions, multiplier) {
       onclick: () => actions.hit({ n: 0, m: 1 }),
     }, targets ? 'Autre / raté' : 'Raté'));
 
-  const controls = h('div', { className: 'controls' },
+  return [multipliers, keys, extra, turnControls(actions)];
+}
+
+function turnControls(actions, ...before) {
+  return h('div', { className: 'controls' },
+    before,
     h('button', { type: 'button', 'data-key': 'undo', disabled: !actions.canUndo, onclick: actions.undo }, 'Annuler la fléchette'),
     h('button', { type: 'button', 'data-key': 'pass', onclick: actions.endTurn }, 'Finir la volée'));
+}
 
-  return [multipliers, keys, extra, controls];
+// Sur la cible, l'endroit touché donne à la fois le numéro et le multiplicateur
+function boardPad(state, actions) {
+  const miss = h('button', { type: 'button', 'data-key': 'miss', onclick: () => actions.hit({ n: 0, m: 1 }) }, 'Raté');
+  return [dartboard(usefulTargets(state), actions.hit), turnControls(actions, miss)];
 }
 
 function winnerPanel(state, actions) {

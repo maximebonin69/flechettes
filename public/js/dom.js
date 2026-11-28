@@ -11,4 +11,12 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
+// Même principe pour les éléments SVG, qui demandent leur propre espace de noms
+export function s(tag, attrs = {}, ...children) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  el.append(...children.flat());
+  return el;
+}
+
 export const $ = (id) => document.getElementById(id);

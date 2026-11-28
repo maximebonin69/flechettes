@@ -6,7 +6,7 @@ const memory = (initial) => {
   const map = new Map(initial === undefined ? [] : [[KEY, initial]]);
   return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
 };
-const empty = { game: null, roster: [], history: [] };
+const empty = { game: null, roster: [], history: [], input: 'board' };
 const game = { config: { mode: 'countup', rounds: 8 }, names: ['Ana'], throws: [{ n: 20, m: 3 }] };
 
 test('Stockage vide : valeurs par défaut', () => {
@@ -15,7 +15,7 @@ test('Stockage vide : valeurs par défaut', () => {
 
 test('Une partie sauvegardée est relue à l’identique', () => {
   const store = memory();
-  const data = { game, roster: ['Ana'], history: [] };
+  const data = { game, roster: ['Ana'], history: [], input: 'keys' };
   assert.equal(save(store, data), true);
   assert.deepEqual(load(store), data);
 });
@@ -43,6 +43,12 @@ test('Stockage indisponible (navigation privée, quota) : aucune exception', () 
   assert.deepEqual(load(broken), empty);
   assert.equal(save(broken, empty), false);
   assert.deepEqual(load(undefined), empty);
+});
+
+test('Mode de saisie : la cible par défaut, valeur inconnue ignorée', () => {
+  assert.equal(load(memory('{"roster":[]}')).input, 'board');
+  assert.equal(load(memory('{"input":"clavier"}')).input, 'board');
+  assert.equal(load(memory('{"input":"keys"}')).input, 'keys');
 });
 
 test('Historique : le plus récent en tête, limité à 20', () => {

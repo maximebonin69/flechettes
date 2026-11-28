@@ -19,6 +19,11 @@ Sur iPhone, ajoutez l'appli à l'écran d'accueil : Safari peut effacer les donn
 
 De 1 à 8 joueurs. Chaque fléchette est saisie une par une, et « Annuler la fléchette » remonte aussi loin que nécessaire.
 
+Pendant la partie, la bascule « Cible / Touches » choisit la saisie, et ce choix est mémorisé.
+Sur la cible, la zone touchée donne le numéro et le multiplicateur ; la couronne des numéros et « Raté » comptent zéro.
+Les anneaux double et triple et les bulls sont dessinés plus larges qu'en vrai pour le doigt.
+La saisie « Touches » reste celle à utiliser au clavier ou avec un lecteur d'écran.
+
 Les règles du Killer varient d'un bar à l'autre. Ici, il faut 3 marques sur son numéro pour devenir killer
 (double = 2, triple = 3). Un killer qui touche son propre numéro ne perd rien.
 
@@ -47,5 +52,6 @@ firebase deploy --only hosting
 ## Structure
 
 - `public/js/engine.js` : règles des jeux, sans DOM. L'état est recalculé à partir de la liste des fléchettes.
+- `public/js/board.js`, `board-view.js` : géométrie, dessin et toucher de la cible.
 - `public/js/storage.js` : lecture et écriture du `localStorage`.
 - `public/js/app.js`, `game-view.js` : interface.

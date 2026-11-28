@@ -30,6 +30,7 @@ export function load(storage) {
     game: validGame(raw?.game),
     roster: Array.isArray(raw?.roster) ? raw.roster.filter(isText) : [],
     history: Array.isArray(raw?.history) ? raw.history.filter(validEntry) : [],
+    input: raw?.input === 'keys' ? 'keys' : 'board',
   };
 }
 
